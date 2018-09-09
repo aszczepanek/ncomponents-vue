@@ -1,0 +1,54 @@
+<template>
+  <div id="app">
+    <div>
+      Demo app
+    </div>
+    <div>
+      <div>
+        Model: {{date}}
+      </div>
+      <datepicker-input v-model="date" model-format="yyyy-MM-dd"/>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import './lib.styles.less';
+import { Component, Vue } from 'vue-property-decorator';
+import TestCustomInput from './TestCustomInput.vue';
+import { DatepickerInput, DatepickerView } from '@/lib';
+
+@Component({
+  components: {
+    TestCustomInput,
+    DatepickerView,
+    DatepickerInput
+  }
+})
+export default class App extends Vue {
+  toggled = true;
+  name = 'Olek';
+  date = '2018-05-09';
+
+  toggle() {
+    this.toggled = !this.toggled;
+  }
+}
+</script>
+
+<style lang="less">
+#app {
+  font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 60px;
+}
+
+.datepicker-view-container {
+  display: inline-block;
+  width: 300px;
+  height: 300px;
+}
+</style>
