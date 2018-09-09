@@ -38,9 +38,9 @@
 import Vue from "vue";
 import Component from "vue-class-component";
 import { Prop, Watch } from "vue-property-decorator";
-import { isDate } from "@/lib/utils/typeHelpers";
-import { formatDate, parseISO } from "@/lib/utils/dateUtils";
-import { DateAdapter } from '@/lib/utils/dateAdapter';
+import { isDate } from "../utils/typeHelpers";
+import { formatDate, parseISO } from "../utils/dateUtils";
+import { DateAdapter } from '../utils/dateAdapter';
 
 interface DateViewItem {
   date: Date;

@@ -7,11 +7,11 @@ import Vue from "vue";
 import Component from "vue-class-component";
 import DatepickerView from "./DatepickerView.vue";
 import Popper, { Placement } from "popper.js";
-import { DateAdapter, dateAdapterFactory } from "@/lib/utils/dateAdapter";
+import { DateAdapter, dateAdapterFactory } from "../utils/dateAdapter";
 import { Prop } from "vue-property-decorator";
-import { isDate } from "@/lib/utils/typeHelpers";
-import { inferDateFormat } from "@/lib/utils/dateFormatInferer";
-import { datePartUpdater } from "@/lib/utils/datePartUpdater";
+import { isDate } from "../utils/typeHelpers";
+import { inferDateFormat } from "../utils/dateFormatInferer";
+import { datePartUpdater } from "../utils/datePartUpdater";
 
 @Component
 export default class DatepickerInput extends Vue {

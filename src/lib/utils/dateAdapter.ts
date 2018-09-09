@@ -1,5 +1,5 @@
-import { namedPatterns, formatDate, parseISO } from '@/lib/utils/dateUtils';
-import { toInt, isDate } from '@/lib/utils/typeHelpers';
+import { namedPatterns, formatDate, parseISO } from '../utils/dateUtils';
+import { toInt, isDate } from '../utils/typeHelpers';
 
 type ParseFn = (str: string) => Date | undefined;
 type FormatFn = (date: Date | string) => any;

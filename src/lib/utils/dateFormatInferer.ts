@@ -1,4 +1,4 @@
-import { isDate, isString } from '@/lib/utils/typeHelpers';
+import { isDate, isString } from '../utils/typeHelpers';
 
 const regexInferChain = [
   {

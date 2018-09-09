@@ -1,4 +1,4 @@
-import { isDate } from "@/lib/utils/typeHelpers";
+import { isDate } from "../utils/typeHelpers";
 
 const options = {
   timeForDefaultDate: {
