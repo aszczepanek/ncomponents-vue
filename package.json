@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "buildDemo": "vue-cli-service build",
+    "build": "vue-cli-service build --target lib --name ncomponents-vue ./src/lib/index.ts"
   },
   "dependencies": {
     "popper.js": "^1.14.4",
