@@ -2,24 +2,28 @@
   "name": "ncomponents-vue",
   "version": "1.0.0",
   "private": true,
+  "main": "dist/ncomponents-vue.umd.js",
+  "typings": "dist/ncomponents-vue.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "serve": "vue-cli-service serve",
     "buildDemo": "vue-cli-service build",
-    "build": "vue-cli-service build --target lib --name ncomponents-vue ./src/lib/index.ts"
+    "build": "vue-cli-service build --target lib --name ncomponents-vue ./src/lib/index.ts & node copyDeclarations.js"
   },
-  "dependencies": {
-    "popper.js": "^1.14.4",
-    "vue": "^2.5.17",
-    "vue-class-component": "^6.0.0",
-    "vue-property-decorator": "^7.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@vue/cli-plugin-babel": "^3.0.1",
     "@vue/cli-plugin-typescript": "^3.0.1",
     "@vue/cli-service": "^3.0.1",
     "less": "^3.0.4",
     "less-loader": "^4.1.0",
+    "popper.js": "^1.14.4",
     "typescript": "^3.0.0",
+    "vue": "^2.5.17",
+    "vue-class-component": "^6.0.0",
+    "vue-property-decorator": "^7.0.0",
     "vue-template-compiler": "^2.5.17"
   }
 }
