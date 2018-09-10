@@ -1,5 +1,5 @@
 <template>
-  <div class="n-datepicker" @click.stop.prevent @mousedown.stop.prevent>
+  <div class="n-datepicker-view" @click.stop.prevent @mousedown.stop.prevent>
     <table>
       <thead>
         <tr>

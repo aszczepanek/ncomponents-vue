@@ -13,6 +13,13 @@
 
     <div>
       <div>
+        Model: {{selectedItems}}
+      </div>
+      <multiselect v-model="selectedItems" :items="items" />
+    </div>
+
+    <div>
+      <div>
         Model: {{selectedItem}}
       </div>
       <select-view :items="items" @select="onItemSelected"/>
@@ -24,14 +31,15 @@
 import "./lib.styles.less";
 import { Component, Vue } from "vue-property-decorator";
 import TestCustomInput from "./TestCustomInput.vue";
-import { DatepickerInput, DatepickerView, SelectView } from "@/lib";
+import { DatepickerInput, DatepickerView, SelectView, Multiselect } from "@/lib";
 
 @Component({
   components: {
     TestCustomInput,
     DatepickerView,
     DatepickerInput,
-    SelectView
+    SelectView,
+    Multiselect
   }
 })
 export default class App extends Vue {
@@ -46,9 +54,18 @@ export default class App extends Vue {
     {
       id: 2,
       label: 'Grześ'
+    },
+    {
+      id: 3,
+      label: 'Krzyś'
+    },
+    {
+      id: 4,
+      label: 'Jerzy'
     }
   ];
   selectedItem = this.items[0];
+  selectedItems = [this.items[0]];
 
   toggle() {
     this.toggled = !this.toggled;

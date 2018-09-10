@@ -1,5 +1,6 @@
 <template>
-  <input ref="input" type="text" :value="viewValue" @blur="onBlur" @focus="onFocus" @input="onInput" @keydown="onKeydown">
+  <input ref="input" type="text" class="n-datepicker" :value="viewValue"
+    @blur="onBlur" @focus="onFocus" @input="onInput" @keydown="onKeydown">
 </template>
 
 <script lang="ts">
