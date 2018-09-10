@@ -15,14 +15,24 @@
       <div>
         Model: {{selectedItems}}
       </div>
-      <multiselect v-model="selectedItems" :items="items" />
+      <multiselect v-model="selectedItems" :items="items">
+        <template slot="selected-items" slot-scope="{ selected }">
+          <ul>
+            <li v-for="s in selected" :key="s.id">
+              {{s.label}}
+            </li>
+          </ul>
+          <div v-if="!selected.length">Brak</div>
+          <button @click="clear">Clear</button>
+        </template>
+      </multiselect>
     </div>
 
     <div>
       <div>
         Model: {{selectedItem}}
       </div>
-      <select-view :items="items" @select="onItemSelected"/>
+      <select-view :items="items" @select="onItemSelected" />
     </div>
   </div>
 </template>
@@ -31,7 +41,12 @@
 import "./lib.styles.less";
 import { Component, Vue } from "vue-property-decorator";
 import TestCustomInput from "./TestCustomInput.vue";
-import { DatepickerInput, DatepickerView, SelectView, Multiselect } from "@/lib";
+import {
+  DatepickerInput,
+  DatepickerView,
+  SelectView,
+  Multiselect
+} from "@/lib";
 
 @Component({
   components: {
@@ -49,19 +64,23 @@ export default class App extends Vue {
   items = [
     {
       id: 1,
-      label: "Jan"
+      label: "Jan",
+      lastName: "Kowal"
     },
     {
       id: 2,
-      label: 'Grześ'
+      label: "Grześ",
+      lastName: "Hardy"
     },
     {
       id: 3,
-      label: 'Krzyś'
+      label: "Krzyś",
+      lastName: "Pyś"
     },
     {
       id: 4,
-      label: 'Jerzy'
+      label: "Jerzy",
+      lastName: "Leży"
     }
   ];
   selectedItem = this.items[0];
@@ -69,6 +88,10 @@ export default class App extends Vue {
 
   toggle() {
     this.toggled = !this.toggled;
+  }
+
+  clear() {
+    this.selectedItems = [];
   }
 
   onItemSelected(item: any) {

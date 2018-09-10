@@ -1,8 +1,8 @@
 <template>
   <div class="n-multiselect" @focus="onFocus" tabindex="0" @click.prevent.stop>
-    <div v-for="item in selected" :key="getItemKey(item)">
-      {{formatItemDisplay(item)}}
-    </div>
+    <slot name="selected-items" :selected="selected">
+      {{formatSelectedItems()}}
+    </slot>
   </div>
 </template>
 
@@ -45,6 +45,10 @@ export default class Multiselect extends Vue {
 
   onFocus() {
     this.show();
+  }
+
+  formatSelectedItems() {
+    return this.selected.map(x => this.formatItemDisplay(x)).join(', ') || '-';
   }
 
   formatItemDisplay(item: any) {
