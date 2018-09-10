@@ -3,42 +3,66 @@
     <div>
       Demo app
     </div>
+
     <div>
       <div>
         Model: {{date}}
       </div>
-      <datepicker-input v-model="date" model-format="yyyy-MM-dd"/>
+      <datepicker-input v-model="date" model-format="yyyy-MM-dd" />
+    </div>
+
+    <div>
+      <div>
+        Model: {{selectedItem}}
+      </div>
+      <select-view :items="items" @select="onItemSelected"/>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import './lib.styles.less';
-import { Component, Vue } from 'vue-property-decorator';
-import TestCustomInput from './TestCustomInput.vue';
-import { DatepickerInput, DatepickerView } from '@/lib';
+import "./lib.styles.less";
+import { Component, Vue } from "vue-property-decorator";
+import TestCustomInput from "./TestCustomInput.vue";
+import { DatepickerInput, DatepickerView, SelectView } from "@/lib";
 
 @Component({
   components: {
     TestCustomInput,
     DatepickerView,
-    DatepickerInput
+    DatepickerInput,
+    SelectView
   }
 })
 export default class App extends Vue {
   toggled = true;
-  name = 'Olek';
-  date = '2018-05-09';
+  name = "Olek";
+  date = "2018-05-09";
+  items = [
+    {
+      id: 1,
+      label: "Jan"
+    },
+    {
+      id: 2,
+      label: 'Grześ'
+    }
+  ];
+  selectedItem = this.items[0];
 
   toggle() {
     this.toggled = !this.toggled;
+  }
+
+  onItemSelected(item: any) {
+    this.selectedItem = item;
   }
 }
 </script>
 
 <style lang="less">
 #app {
-  font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  font-family: "Avenir", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
