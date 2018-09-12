@@ -1,39 +1,54 @@
 <template>
-  <div id="app">
-    <div>
-      Demo app
-    </div>
-
-    <div>
+  <div id="app" class="container">
+    <b-panel>
+      <template slot="header">
+        Datepicker
+      </template>
       <div>
         Model: {{date}}
       </div>
       <datepicker-input v-model="date" model-format="yyyy-MM-dd" />
-    </div>
+    </b-panel>
 
-    <div>
-      <div>
+    <b-panel>
+      <template slot="header">
+        Multiselect
+      </template>
+
+      <div class="mb-20">
         Model: {{selectedItems}}
       </div>
-      <multiselect v-model="selectedItems" :items="items">
-        <template slot="selected-items" slot-scope="{ selected }">
-          <ul>
-            <li v-for="s in selected" :key="s.id">
-              {{s.label}}
-            </li>
-          </ul>
-          <div v-if="!selected.length">Brak</div>
-          <button @click="clear">Clear</button>
-        </template>
-      </multiselect>
-    </div>
 
-    <div>
+      <div class="mb-20">
+        Default selected template:<br/>
+        <multiselect v-model="selectedItems" :items="items" />
+      </div>
+
+      <div>
+        Custom selected template:<br/>
+        <multiselect v-model="selectedItems" :items="items">
+          <template slot="selected-items" slot-scope="{ selected }">
+            <ul>
+              <li v-for="s in selected" :key="s.id">
+                {{s.label}}
+              </li>
+            </ul>
+            <div v-if="!selected.length">Brak</div>
+            <button @click="clear">Clear</button>
+          </template>
+        </multiselect>
+      </div>
+    </b-panel>
+
+    <b-panel>
+      <template slot="header">
+        Select
+      </template>
       <div>
         Model: {{selectedItem}}
       </div>
       <select-view :items="items" @select="onItemSelected" />
-    </div>
+    </b-panel>
   </div>
 </template>
 
@@ -41,6 +56,7 @@
 import "./lib.styles.less";
 import { Component, Vue } from "vue-property-decorator";
 import TestCustomInput from "./TestCustomInput.vue";
+import BPanel from "./BPanel.vue";
 import {
   DatepickerInput,
   DatepickerView,
@@ -54,7 +70,8 @@ import {
     DatepickerView,
     DatepickerInput,
     SelectView,
-    Multiselect
+    Multiselect,
+    BPanel
   }
 })
 export default class App extends Vue {
@@ -105,7 +122,6 @@ export default class App extends Vue {
   font-family: "Avenir", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
   color: #2c3e50;
   margin-top: 60px;
 }
@@ -114,5 +130,9 @@ export default class App extends Vue {
   display: inline-block;
   width: 300px;
   height: 300px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
 }
 </style>
