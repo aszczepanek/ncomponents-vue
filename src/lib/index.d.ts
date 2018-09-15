@@ -16,3 +16,11 @@ declare class DatepickerView extends Vue {
   static nextMonthHtml: string;
   static firstDayOfWeek: number;
 }
+
+declare class Multiselect extends Vue {
+  static defaultPlacement: Placement;
+
+  show(): void;
+  hide(): void;
+  toggle(): void;
+}

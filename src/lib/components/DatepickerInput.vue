@@ -135,6 +135,7 @@ export default class DatepickerInput extends Vue {
   updateModel(newValue: string | Date | undefined) {
     const newModel = this.modelDateAdapter.format(newValue || "");
     this.$emit("input", newModel);
+    this.$emit("change", newModel);
   }
 
   @Watch('value')
@@ -147,8 +148,7 @@ export default class DatepickerInput extends Vue {
 
   onDateSelect(value: Date) {
     const newModel = this.getModelWithDatePartUpdated(value);
-    const newModelValue = this.modelDateAdapter.format(newModel);
-    this.$emit("input", newModelValue);
+    this.updateModel(newModel);
     (this.$refs.input as HTMLInputElement).blur();
   }
 
