@@ -61,6 +61,7 @@ export default class DatepickerView extends Vue {
 
   @Prop() value?: any;
 
+  externallySetValue?: any;
   prevMonthHtml = DatepickerView.prevMonthHtml;
   nextMonthHtml = DatepickerView.nextMonthHtml;
   firstDayOfWeek = DatepickerView.firstDayOfWeek;
@@ -85,7 +86,7 @@ export default class DatepickerView extends Vue {
     this.generateMonth();
   }
 
-  @Watch("value")
+  @Watch('value')
   updateCurrentDate() {
     this.currentDate = this.getFocusDate();
     this.generateMonth();
@@ -154,7 +155,7 @@ export default class DatepickerView extends Vue {
   }
 
   getFocusDate() {
-    return parseISO(this.value || "") || new Date();
+    return parseISO(this.externallySetValue || this.value || "") || new Date();
   }
 }
 </script>

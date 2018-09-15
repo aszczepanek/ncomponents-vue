@@ -8,7 +8,7 @@ import Component from "vue-class-component";
 import DatepickerView from "./DatepickerView.vue";
 import Popper, { Placement } from "popper.js";
 import { DateAdapter, dateAdapterFactory } from "../utils/dateAdapter";
-import { Prop } from "vue-property-decorator";
+import { Prop, Watch } from "vue-property-decorator";
 import { isDate } from "../utils/typeHelpers";
 import { inferDateFormat } from "../utils/dateFormatInferer";
 import { datePartUpdater } from "../utils/datePartUpdater";
@@ -96,6 +96,14 @@ export default class DatepickerInput extends Vue {
     this.$emit("input", newModel);
   }
 
+  @Watch('value')
+  updateDatepickerViewValue() {
+    if (this.datepicker) {
+      this.datepicker.externallySetValue = this.value;
+      this.datepicker.updateCurrentDate();
+    }
+  }
+
   onDateSelect(value: Date) {
     const newModel = this.getModelWithDatePartUpdated(value);
     const newModelValue = this.modelDateAdapter.format(newModel);
@@ -141,7 +149,10 @@ export default class DatepickerInput extends Vue {
     if (this.datepicker) return;
 
     this.datepicker = new DatepickerView({
-      parent: this
+      parent: this,
+      propsData: {
+        value: this.value
+      }
     });
     this.datepicker.$on("select", this.datepickerOnSelectCallback);
     this.datepicker.$mount();
