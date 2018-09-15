@@ -61,7 +61,6 @@ export default class MultiselectView extends Vue {
         this.toggleFocused();
         break;
       default:
-        this.focusedIndex = -1;
         this.$emit('keydown', event);
         break;
     }
@@ -76,8 +75,14 @@ export default class MultiselectView extends Vue {
     if (this.focusedIndex < 0) this.focusedIndex = this.filteredItems.length - 1;
   }
 
+  @Watch('filterToken')
   resetFocusIndex() {
-    this.focusedIndex = -1;
+    if (this.filterToken) {
+      this.focusedIndex = 0;
+    }
+    else {
+      this.focusedIndex = -1;
+    }
   }
 
   toggleFocused() {
