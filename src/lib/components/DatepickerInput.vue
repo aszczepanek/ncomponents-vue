@@ -1,6 +1,5 @@
 <template>
-  <input ref="input" type="text" class="n-datepicker" :value="viewValue"
-    @blur="onBlur" @focus="onFocus" @input="onInput" @keydown="onKeydown">
+  <input ref="input" type="text" class="n-datepicker" :value="viewValue" @blur="onBlur" @focus="onFocus" @input="onInput" @keydown="onKeydown" @mousewheel="onMouseWheel">
 </template>
 
 <script lang="ts">
@@ -71,14 +70,30 @@ export default class DatepickerInput extends Vue {
 
   onKeydown(ev: KeyboardEvent) {}
 
+  onMouseWheel(ev: WheelEvent) {
+    const delta = ev.deltaY < 0 || ev.wheelDeltaY > 0 ? 1 : -1;
+    const curDate = this.convertToDateModelValue(this.value);
+
+    if (delta && curDate) {
+      curDate.setDate(curDate.getDate() + delta);
+      const viewValue = this.viewDateAdapter.format(curDate);
+      (this.$refs.input as HTMLInputElement).value = viewValue;
+      this.updateModel(curDate);
+    }
+  }
+
   onInput(ev: Event) {
     if (ev.target) {
       const parsedValue = this.parseInputValue(
         (ev.target as HTMLInputElement).value
       );
-      const newModel = this.modelDateAdapter.format(parsedValue || "");
-      this.$emit("input", parsedValue);
+      this.updateModel(parsedValue);
     }
+  }
+
+  updateModel(newValue: string | Date | undefined) {
+    const newModel = this.modelDateAdapter.format(newValue || "");
+    this.$emit("input", newModel);
   }
 
   onDateSelect(value: Date) {
