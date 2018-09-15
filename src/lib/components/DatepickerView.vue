@@ -1,5 +1,5 @@
 <template>
-  <div class="n-datepicker-view" @click.stop.prevent @mousedown.stop.prevent>
+  <div class="n-datepicker-view" @click.stop.prevent @mousedown.stop.prevent @mousewheel="onMouseWheel">
     <table>
       <thead>
         <tr>
@@ -21,7 +21,7 @@
           </th>
         </tr>
       </thead>
-      <tbody @mousewheel="onMouseWheel">
+      <tbody>
         <tr v-for="(week, i) in weeks" :key="i">
           <td v-for="d in week" :key="d.label">
             <button @click="select(d)" :class="{selected: d.isSelected, muted: d.isMuted}">
