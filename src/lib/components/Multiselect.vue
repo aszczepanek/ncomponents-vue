@@ -12,6 +12,7 @@ import Component from "vue-class-component";
 import Popper, { Placement } from "popper.js";
 import { Prop } from "vue-property-decorator";
 import MultiselectView from './MultiselectView.vue';
+import { keyCodes } from '@/lib/utils/keyCodeMap';
 
 @Component
 export default class Multiselect extends Vue {
@@ -27,21 +28,39 @@ export default class Multiselect extends Vue {
   popper?: Popper;
   multiselectView?: MultiselectView;
   multiselectViewOnSelectCallback: (item: any) => void;
+  multiselectOnKeydownCallback: (ev: KeyboardEvent) => void;
   documentClickCallback: () => void;
 
   created() {
-    this.multiselectViewOnSelectCallback = (item: any) => this.onItemSelect(item);
+    this.multiselectViewOnSelectCallback = item => this.onItemSelect(item);
+    this.multiselectOnKeydownCallback = ev => this.onKeydown(ev);
     this.documentClickCallback = () => this.onDocumentClick();
     document.addEventListener('click', this.documentClickCallback);
+  }
+
+  mounted() {
+    this.$el.addEventListener('keydown', this.multiselectOnKeydownCallback);
   }
 
   destroyed() {
     this.hide();
     document.removeEventListener('click', this.documentClickCallback);
+    this.$el.removeEventListener('keydown', this.multiselectOnKeydownCallback);
   }
 
   onDocumentClick() {
     this.hide();
+  }
+
+  onKeydown(ev: KeyboardEvent) {
+    switch (ev.keyCode) {
+      case keyCodes.escape:
+      case keyCodes.tab:
+        this.hide();
+        break;
+      default:
+        break;
+    }
   }
 
   onFocus() {
@@ -94,6 +113,7 @@ export default class Multiselect extends Vue {
       }
     });
     this.multiselectView.$on("select", this.multiselectViewOnSelectCallback);
+    this.multiselectView.$on("keydown", this.multiselectOnKeydownCallback);
     this.multiselectView.$mount();
     this.multiselectView.$el.style.minWidth = `${this.$el.clientWidth}px`;
     document.body.appendChild(this.multiselectView.$el);
@@ -109,6 +129,7 @@ export default class Multiselect extends Vue {
     }
     if (this.multiselectView) {
       this.multiselectView.$off("select", this.multiselectViewOnSelectCallback);
+      this.multiselectView.$off("keydown", this.multiselectOnKeydownCallback);
       this.multiselectView.$el.remove();
       this.multiselectView.$destroy();
       this.multiselectView = undefined;

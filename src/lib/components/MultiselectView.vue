@@ -62,6 +62,7 @@ export default class MultiselectView extends Vue {
         break;
       default:
         this.focusedIndex = -1;
+        this.$emit('keydown', event);
         break;
     }
   }
