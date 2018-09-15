@@ -100,7 +100,12 @@ export default class DatepickerInput extends Vue {
     const delta = ev.deltaY < 0 || ev.wheelDeltaY > 0 ? 1 : -1;
     const curDate = this.convertToDateModelValue(this.value);
 
-    this.addDate(delta);
+    if (ev.shiftKey) {
+      this.addMonth(delta);
+    }
+    else {
+      this.addDate(delta);
+    }
   }
 
   addDate(delta: number) {
