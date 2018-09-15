@@ -21,7 +21,7 @@
           </th>
         </tr>
       </thead>
-      <tbody>
+      <tbody @mousewheel="onMouseWheel">
         <tr v-for="(week, i) in weeks" :key="i">
           <td v-for="d in week" :key="d.label">
             <button @click="select(d)" :class="{selected: d.isSelected, muted: d.isMuted}">
@@ -74,6 +74,16 @@ export default class DatepickerView extends Vue {
     this.currentDate = this.getFocusDate();
     this.generateDaysInWeek();
     this.generateMonth();
+  }
+
+  onMouseWheel(ev: WheelEvent) {
+    const delta = ev.deltaY < 0 || ev.wheelDeltaY > 0 ? 1 : -1;
+    if (delta < 0) {
+      this.prevMonth();
+    }
+    else {
+      this.nextMonth();
+    }
   }
 
   prevMonth() {
