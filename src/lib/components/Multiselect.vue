@@ -21,6 +21,7 @@ export default class Multiselect extends Vue {
   @Prop() value: any[] | undefined;
   @Prop() itemKey: string;
   @Prop() display: string;
+  @Prop(Boolean) filterable: boolean;
   @Prop() placement?: Placement;
 
   popper?: Popper;
@@ -88,7 +89,8 @@ export default class Multiselect extends Vue {
         items: this.items,
         selected: this.selected,
         itemKey: this.itemKey,
-        display: this.display
+        display: this.display,
+        filterable: this.filterable
       }
     });
     this.multiselectView.$on("select", this.multiselectViewOnSelectCallback);
