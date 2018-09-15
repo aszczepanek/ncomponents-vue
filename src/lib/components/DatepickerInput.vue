@@ -74,12 +74,22 @@ export default class DatepickerInput extends Vue {
       case keyCodes.downarrow:
         ev.preventDefault();
         ev.stopPropagation();
-        this.addDate(-1);
+        if (ev.shiftKey) {
+          this.addMonth(-1);
+        }
+        else {
+          this.addDate(-1);
+        }
         break;
       case keyCodes.uparrow:
         ev.preventDefault();
         ev.stopPropagation();
-        this.addDate(1);
+        if (ev.shiftKey) {
+          this.addMonth(1);
+        }
+        else {
+          this.addDate(1);
+        }
         break;
       default:
         break;
@@ -93,10 +103,20 @@ export default class DatepickerInput extends Vue {
     this.addDate(delta);
   }
 
-  addDate(dateCount: number) {
+  addDate(delta: number) {
     const curDate = this.convertToDateModelValue(this.value);
     if (curDate) {
-      curDate.setDate(curDate.getDate() + dateCount);
+      curDate.setDate(curDate.getDate() + delta);
+      const viewValue = this.viewDateAdapter.format(curDate);
+      (this.$refs.input as HTMLInputElement).value = viewValue;
+      this.updateModel(curDate);
+    }
+  }
+
+  addMonth(delta: number) {
+    const curDate = this.convertToDateModelValue(this.value);
+    if (curDate) {
+      curDate.setMonth(curDate.getMonth() + delta);
       const viewValue = this.viewDateAdapter.format(curDate);
       (this.$refs.input as HTMLInputElement).value = viewValue;
       this.updateModel(curDate);
