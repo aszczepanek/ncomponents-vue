@@ -12,6 +12,7 @@ import { Prop, Watch } from "vue-property-decorator";
 import { isDate } from "../utils/typeHelpers";
 import { inferDateFormat } from "../utils/dateFormatInferer";
 import { datePartUpdater } from "../utils/datePartUpdater";
+import { keyCodes } from '@/lib/utils/keyCodeMap';
 
 @Component
 export default class DatepickerInput extends Vue {
@@ -68,14 +69,34 @@ export default class DatepickerInput extends Vue {
     this.hide();
   }
 
-  onKeydown(ev: KeyboardEvent) {}
+  onKeydown(ev: KeyboardEvent) {
+    switch (ev.keyCode) {
+      case keyCodes.downarrow:
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.addDate(-1);
+        break;
+      case keyCodes.uparrow:
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.addDate(1);
+        break;
+      default:
+        break;
+    }
+  }
 
   onMouseWheel(ev: WheelEvent) {
     const delta = ev.deltaY < 0 || ev.wheelDeltaY > 0 ? 1 : -1;
     const curDate = this.convertToDateModelValue(this.value);
 
-    if (delta && curDate) {
-      curDate.setDate(curDate.getDate() + delta);
+    this.addDate(delta);
+  }
+
+  addDate(dateCount: number) {
+    const curDate = this.convertToDateModelValue(this.value);
+    if (curDate) {
+      curDate.setDate(curDate.getDate() + dateCount);
       const viewValue = this.viewDateAdapter.format(curDate);
       (this.$refs.input as HTMLInputElement).value = viewValue;
       this.updateModel(curDate);
