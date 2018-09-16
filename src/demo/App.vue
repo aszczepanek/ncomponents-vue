@@ -21,7 +21,7 @@
 
       <div class="mb-20">
         Default selected template:<br/>
-        <multiselect v-model="selectedItems" :items="items" filterable/>
+        <multiselect v-model="selectedItems" :items="items" filterable container="local"/>
       </div>
 
       <div>

@@ -24,6 +24,7 @@ export default class Multiselect extends Vue {
   @Prop() display: string;
   @Prop(Boolean) filterable: boolean;
   @Prop() placement?: Placement;
+  @Prop() container?: string;
 
   popper?: Popper;
   multiselectView?: MultiselectView;
@@ -116,10 +117,20 @@ export default class Multiselect extends Vue {
     this.multiselectView.$on("keydown", this.multiselectOnKeydownCallback);
     this.multiselectView.$mount();
     this.multiselectView.$el.style.minWidth = `${this.$el.clientWidth}px`;
-    document.body.appendChild(this.multiselectView.$el);
+    this.appendMultiselectView(this.multiselectView.$el);
+    
     this.popper = new Popper(this.$el, this.multiselectView.$el, {
       placement: this.placement || Multiselect.defaultPlacement
     });
+  }
+
+  appendMultiselectView(el: HTMLElement) {
+    if (this.container == 'local') {
+      this.$el.appendChild(el);
+    }
+    else {
+      document.body.appendChild(el);
+    }
   }
 
   hide() {
