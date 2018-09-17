@@ -1,5 +1,5 @@
 <template>
-  <div class="n-multiselect" @focus="onFocus" tabindex="0" @click.prevent.stop>
+  <div class="n-multiselect" @focus="onFocus" @keydown="onKeydown" tabindex="0" @click.prevent.stop>
     <slot name="selected-items" :selected="selected">
       {{formatSelectedItems()}}
     </slot>
@@ -11,8 +11,8 @@ import Vue from "vue";
 import Component from "vue-class-component";
 import Popper, { Placement } from "popper.js";
 import { Prop } from "vue-property-decorator";
-import MultiselectView from './MultiselectView.vue';
-import { keyCodes } from '@/lib/utils/keyCodeMap';
+import MultiselectView from "./MultiselectView.vue";
+import { keyCodes } from "@/lib/utils/keyCodeMap";
 
 @Component
 export default class Multiselect extends Vue {
@@ -29,24 +29,17 @@ export default class Multiselect extends Vue {
   popper?: Popper;
   multiselectView?: MultiselectView;
   multiselectViewOnSelectCallback: (item: any) => void;
-  multiselectOnKeydownCallback: (ev: KeyboardEvent) => void;
   documentClickCallback: () => void;
 
   created() {
     this.multiselectViewOnSelectCallback = item => this.onItemSelect(item);
-    this.multiselectOnKeydownCallback = ev => this.onKeydown(ev);
     this.documentClickCallback = () => this.onDocumentClick();
-    document.addEventListener('click', this.documentClickCallback);
-  }
-
-  mounted() {
-    this.$el.addEventListener('keydown', this.multiselectOnKeydownCallback);
+    document.addEventListener("click", this.documentClickCallback);
   }
 
   destroyed() {
     this.hide();
-    document.removeEventListener('click', this.documentClickCallback);
-    this.$el.removeEventListener('keydown', this.multiselectOnKeydownCallback);
+    document.removeEventListener("click", this.documentClickCallback);
   }
 
   onDocumentClick() {
@@ -55,9 +48,37 @@ export default class Multiselect extends Vue {
 
   onKeydown(ev: KeyboardEvent) {
     switch (ev.keyCode) {
-      case keyCodes.escape:
       case keyCodes.tab:
+        if (ev.shiftKey && this.$el != document.activeElement) {
+          break;
+        }
+
+        if (
+          !ev.shiftKey &&
+          this.$el == document.activeElement &&
+          this.filterable &&
+          this.multiselectView
+        ) {
+          ev.stopPropagation();
+          ev.preventDefault();
+          this.multiselectView.focusInput();
+          break;
+        }
+
         this.hide();
+        break;
+      case keyCodes.escape:
+        this.hide();
+        break;
+      case keyCodes.uparrow:
+      case keyCodes.downarrow:
+      case keyCodes.space:
+        if (this.multiselectView) {
+          this.multiselectView.onKeydown(ev);
+        }
+        break;
+      case keyCodes.enter:
+        this.$emit("keydown", ev);
         break;
       default:
         break;
@@ -69,15 +90,15 @@ export default class Multiselect extends Vue {
   }
 
   formatSelectedItems() {
-    return this.selected.map(x => this.formatItemDisplay(x)).join(', ') || '-';
+    return this.selected.map(x => this.formatItemDisplay(x)).join(", ") || "-";
   }
 
   formatItemDisplay(item: any) {
-    return item[this.display || 'label'];
+    return item[this.display || "label"];
   }
 
   getItemKey(item: any) {
-    return item[this.itemKey || 'id'];
+    return item[this.itemKey || "id"];
   }
 
   onItemSelect(item: any) {
@@ -88,12 +109,11 @@ export default class Multiselect extends Vue {
     if (existingItem) {
       const idx = newModel.indexOf(existingItem);
       newModel.splice(idx, 1);
-    }
-    else {
+    } else {
       newModel.push(item);
     }
 
-    this.$emit('input', newModel);
+    this.$emit("input", newModel);
   }
 
   get selected() {
@@ -114,21 +134,19 @@ export default class Multiselect extends Vue {
       }
     });
     this.multiselectView.$on("select", this.multiselectViewOnSelectCallback);
-    this.multiselectView.$on("keydown", this.multiselectOnKeydownCallback);
     this.multiselectView.$mount();
     this.multiselectView.$el.style.minWidth = `${this.$el.clientWidth}px`;
     this.appendMultiselectView(this.multiselectView.$el);
-    
+
     this.popper = new Popper(this.$el, this.multiselectView.$el, {
       placement: this.placement || Multiselect.defaultPlacement
     });
   }
 
   appendMultiselectView(el: HTMLElement) {
-    if (this.container == 'local') {
+    if (this.container == "local") {
       this.$el.appendChild(el);
-    }
-    else {
+    } else {
       document.body.appendChild(el);
     }
   }
@@ -140,7 +158,6 @@ export default class Multiselect extends Vue {
     }
     if (this.multiselectView) {
       this.multiselectView.$off("select", this.multiselectViewOnSelectCallback);
-      this.multiselectView.$off("keydown", this.multiselectOnKeydownCallback);
       this.multiselectView.$el.remove();
       this.multiselectView.$destroy();
       this.multiselectView = undefined;

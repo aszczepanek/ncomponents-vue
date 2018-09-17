@@ -1,7 +1,7 @@
 <template>
   <div class="n-dropdown n-multiselect-view" @click.prevent.stop>
     <div v-if="filterable">
-      <input type="text" v-model="filterToken" v-autofocus @keydown="onKeydown">
+      <input type="text" ref="filterInput" v-autofocus v-model="filterToken" @keydown="onKeydown">
     </div>
     <ul>
       <li v-for="(item, i) in filteredItems" :key="getItemKey(item)" :class="{focused: i == focusedIndex, selected: isSelected(item)}" @click="select(item)">
@@ -61,8 +61,13 @@ export default class MultiselectView extends Vue {
         this.toggleFocused();
         break;
       default:
-        this.$emit('keydown', event);
         break;
+    }
+  }
+
+  focusInput() {
+    if (this.$refs.filterInput) {
+      (this.$refs.filterInput as HTMLInputElement).focus();
     }
   }
 

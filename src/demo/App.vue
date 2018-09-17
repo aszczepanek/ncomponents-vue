@@ -7,7 +7,7 @@
       <div>
         Model: {{date}}
       </div>
-      <datepicker-input v-model="date" model-format="yyyy-MM-dd" />
+      <datepicker-input v-model="date" model-format="yyyy-MM-dd"  @keydown.enter="onEnter"/>
     </b-panel>
 
     <b-panel>
@@ -21,12 +21,12 @@
 
       <div class="mb-20">
         Default selected template:<br/>
-        <multiselect v-model="selectedItems" :items="items" filterable container="local"/>
+        <multiselect v-model="selectedItems" :items="items" filterable container="local" @keydown.enter="onEnter"/>
       </div>
 
       <div>
         Custom selected template:<br/>
-        <multiselect v-model="selectedItems" :items="items">
+        <multiselect v-model="selectedItems" :items="items" @keydown.enter="onEnter">
           <template slot="selected-items" slot-scope="{ selected }">
             <ul>
               <li v-for="s in selected" :key="s.id">
@@ -113,6 +113,10 @@ export default class App extends Vue {
 
   onItemSelected(item: any) {
     this.selectedItem = item;
+  }
+
+  onEnter() {
+    console.log('ON ENTER');
   }
 }
 </script>
