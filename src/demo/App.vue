@@ -7,7 +7,7 @@
       <div>
         Model: {{date}}
       </div>
-      <datepicker-input v-model="date" model-format="yyyy-MM-dd"  @keydown.enter="onEnter"/>
+      <datepicker-input v-model="date" model-format="yyyy-MM-dd"  @keydown.native.enter="onEnter"/>
     </b-panel>
 
     <b-panel>
