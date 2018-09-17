@@ -1,5 +1,5 @@
 <template>
-  <div class="n-dropdown n-select">
+  <div class="n-dropdown n-select" @mousedown.prevent.stop>
     <ul>
       <li v-if="message">
         {{message}}

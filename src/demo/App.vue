@@ -47,7 +47,7 @@
       <div>
         Model: {{selectedItem}}
       </div>
-      <select-view :items="items" @select="onItemSelected" />
+      <select-input :items="items" v-model="selectedItem" />
     </b-panel>
   </div>
 </template>
@@ -61,7 +61,8 @@ import {
   DatepickerInput,
   DatepickerView,
   SelectView,
-  Multiselect
+  Multiselect,
+  SelectInput
 } from "@/lib";
 
 @Component({
@@ -71,6 +72,7 @@ import {
     DatepickerInput,
     SelectView,
     Multiselect,
+    SelectInput,
     BPanel
   }
 })

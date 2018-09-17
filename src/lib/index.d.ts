@@ -17,6 +17,14 @@ declare class DatepickerView extends Vue {
   static firstDayOfWeek: number;
 }
 
+declare class SelectInput extends Vue {
+  static defaultPlacement: Placement;
+
+  show(): void;
+  hide(): void;
+  toggle(): void;
+}
+
 declare class Multiselect extends Vue {
   static defaultPlacement: Placement;
 
