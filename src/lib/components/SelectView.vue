@@ -30,7 +30,7 @@ export default class SelectView extends Vue {
   })
   noResultsMessage: string;
 
-  focusedIndex = -1;
+  focusedIndex = 0;
 
   created() {}
 
@@ -62,6 +62,11 @@ export default class SelectView extends Vue {
 
     this.focusedIndex--;
     if (this.focusedIndex < 0) this.focusedIndex = this.items.length - 1;
+  }
+
+  @Watch('items')
+  resetFocusIndex() {
+    this.focusedIndex = 0;
   }
 
   onKeydown(event: KeyboardEvent) {
