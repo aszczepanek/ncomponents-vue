@@ -119,6 +119,10 @@ export default class SelectInput extends Vue {
     this.updateModel(undefined);
     if (!this.selectView) this.show();
 
+    this.updateFilterToken();
+  }
+
+  updateFilterToken() {
     this.filterToken = this.getInputElement().value.toLowerCase();
   }
 
@@ -144,6 +148,8 @@ export default class SelectInput extends Vue {
   }
 
   show() {
+    this.updateFilterToken();
+    
     if (this.selectView) return;
 
     this.selectView = new SelectView({
