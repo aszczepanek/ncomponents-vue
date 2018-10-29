@@ -25,6 +25,7 @@ export default class SelectInput extends Vue {
   onSelectCallback: (value: any) => void;
   documentClickCallback: () => void;
   isInputFocused = false;
+  filterToken = '';
 
   created() {
     this.onSelectCallback = (value: any) => this.onSelect(value);
@@ -38,19 +39,35 @@ export default class SelectInput extends Vue {
   }
 
   onDocumentClick() {
-    console.log('Document click');
     this.hide();
   }
 
   get viewValue() {
     if (this.isInputFocused) {
-      return (this.$refs.input as HTMLInputElement).value;
+      return this.getInputElement().value;
     } else {
       return this.formatModelDisplay();
     }
   }
 
-  formatModelDisplay() {
+  get filteredItems() {
+    let result = this.items || [];
+
+    if (!this.value && this.filterToken) {
+      result = result.filter(x => {
+        const display = this.formatItemDisplay(x).toLowerCase();
+        return display.indexOf(this.filterToken) >= 0;
+      });
+    }
+
+    return result;
+  }
+
+  getInputElement(): HTMLInputElement {
+    return this.$refs.input as HTMLInputElement;
+  }
+
+  formatModelDisplay(): string {
     if (!this.value) {
       return '';
     }
@@ -59,8 +76,8 @@ export default class SelectInput extends Vue {
     }
   }
 
-  formatItemDisplay(item: any) {
-    return item[this.display || "label"];
+  formatItemDisplay(item: any): string {
+    return (item[this.display || "label"] || '').toString();
   }
 
   getItemKey(item: any) {
@@ -73,7 +90,6 @@ export default class SelectInput extends Vue {
   }
 
   onBlur() {
-    console.log('ON BLUR');
     this.isInputFocused = false;
     this.hide();
   }
@@ -85,8 +101,14 @@ export default class SelectInput extends Vue {
   onKeydown(ev: KeyboardEvent) {
     switch (ev.keyCode) {
       case keyCodes.downarrow:
-        break;
       case keyCodes.uparrow:
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.selectView && this.selectView.onKeydown(ev);
+        if (!this.selectView) this.show();
+        break;
+      case keyCodes.enter:
+        this.selectView && this.selectView.onKeydown(ev);
         break;
       default:
         break;
@@ -95,28 +117,38 @@ export default class SelectInput extends Vue {
 
   onInput(ev: Event) {
     this.updateModel(undefined);
+    if (!this.selectView) this.show();
+
+    this.filterToken = this.getInputElement().value.toLowerCase();
   }
 
   updateModel(newValue: any | undefined) {
     this.$emit("input", newValue);
     this.$emit("change", newValue);
-    (this.$refs.input as HTMLInputElement).value = this.formatItemDisplay(newValue);
+    if (!this.isInputFocused || newValue) {
+      this.getInputElement().value = this.formatItemDisplay(newValue);
+    }
   }
 
   onSelect(value: any) {
-    console.log('On select', value);
     this.updateModel(value);
     this.hide();
-    //(this.$refs.input as HTMLInputElement).blur();
+    //this.getInputElement().blur();
+  }
+
+  @Watch('filteredItems')
+  updateChild() {
+    if (this.selectView) {
+      this.selectView.$props.items = this.filteredItems;
+    }
   }
 
   show() {
     if (this.selectView) return;
 
     this.selectView = new SelectView({
-      parent: this,
       propsData: {
-        items: this.items
+        items: this.filteredItems
       }
     });
     this.selectView.$on("select", this.onSelectCallback);
@@ -129,7 +161,6 @@ export default class SelectInput extends Vue {
   }
 
   hide() {
-    console.log('HIDE');
     if (this.popper) {
       this.popper.destroy();
       this.popper = undefined;

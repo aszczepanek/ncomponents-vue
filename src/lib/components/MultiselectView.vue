@@ -48,10 +48,12 @@ export default class MultiselectView extends Vue {
   onKeydown(event: KeyboardEvent) {
     switch(event.keyCode) {
       case keyCodes.downarrow:
+        event.preventDefault();
         event.stopPropagation();
         this.focusNext();
         break;
       case keyCodes.uparrow:
+        event.preventDefault();
         event.stopPropagation();
         this.focusPrev();
         break;

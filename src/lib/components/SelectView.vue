@@ -18,10 +18,12 @@
 import Vue from "vue";
 import Component from "vue-class-component";
 import { Prop, Watch } from "vue-property-decorator";
+import { keyCodes } from '@/lib/utils/keyCodeMap';
 
 @Component
 export default class SelectView extends Vue {
   @Prop() items: any[] | undefined;
+  @Prop() display: string;
   @Prop() message: string | undefined;
   @Prop({
     default: "Brak wyników"
@@ -37,8 +39,50 @@ export default class SelectView extends Vue {
   }
 
   formatItemDisplay(item: any) {
-    if (item.label) {
-      return item.label;
+    return item[this.display || "label"];
+  }
+
+  selectFocused() {
+    if (!this.items) return;
+    
+    const focusedItem = this.items[this.focusedIndex];
+    if (focusedItem) {
+      this.select(focusedItem);
+    }
+  }
+
+  focusNext() {
+    if (!this.items) return;
+
+    this.focusedIndex = (this.focusedIndex + 1) % this.items.length;
+  }
+
+  focusPrev() {
+    if (!this.items) return;
+
+    this.focusedIndex--;
+    if (this.focusedIndex < 0) this.focusedIndex = this.items.length - 1;
+  }
+
+  onKeydown(event: KeyboardEvent) {
+    switch(event.keyCode) {
+      case keyCodes.downarrow:
+        event.preventDefault();
+        event.stopPropagation();
+        this.focusNext();
+        break;
+      case keyCodes.uparrow:
+        event.preventDefault();
+        event.stopPropagation();
+        this.focusPrev();
+        break;
+      case keyCodes.enter:
+        event.preventDefault();
+        event.stopPropagation();
+        this.selectFocused();
+        break;
+      default:
+        break;
     }
   }
 }
