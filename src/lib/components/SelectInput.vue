@@ -149,11 +149,13 @@ export default class SelectInput extends Vue {
 
   show() {
     this.updateFilterToken();
-    
+
     if (this.selectView) return;
 
     this.selectView = new SelectView({
       propsData: {
+        itemKey: this.itemKey,
+        display: this.display,
         items: this.filteredItems
       }
     });

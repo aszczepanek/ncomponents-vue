@@ -7,7 +7,7 @@
       <li v-if="items && items.length === 0">
         {{noResultsMessage}}
       </li>
-      <li v-for="(item, i) in items" :key="item.id" :class="{focused: i == focusedIndex}" @click="select(item)">
+      <li v-for="(item, i) in items" :key="getItemKey(item)" :class="{focused: i == focusedIndex}" @click="select(item)">
         {{formatItemDisplay(item)}}
       </li>
     </ul>
@@ -23,6 +23,7 @@ import { keyCodes } from '@/lib/utils/keyCodeMap';
 @Component
 export default class SelectView extends Vue {
   @Prop() items: any[] | undefined;
+  @Prop() itemKey: string;
   @Prop() display: string;
   @Prop() message: string | undefined;
   @Prop({
@@ -36,6 +37,10 @@ export default class SelectView extends Vue {
 
   select(item: any) {
     this.$emit("select", item);
+  }
+
+  getItemKey(item: any) {
+    return item[this.itemKey || "id"];
   }
 
   formatItemDisplay(item: any) {
