@@ -13,12 +13,14 @@ import { keyCodes } from '@/lib/utils/keyCodeMap';
 @Component
 export default class SelectInput extends Vue {
   static defaultPlacement: Placement = "bottom-start";
+  static defaultStrict = true;
 
   @Prop() value: any | undefined;
   @Prop() items: any[];
   @Prop() itemKey: string;
   @Prop() display: string;
   @Prop() placement?: Placement;
+  @Prop() strict?: boolean;
 
   popper?: Popper;
   selectView?: SelectView;
@@ -67,6 +69,10 @@ export default class SelectInput extends Vue {
     return this.$refs.input as HTMLInputElement;
   }
 
+  getStrict(): boolean {
+    return this.strict !== undefined ? Boolean(this.strict) : SelectInput.defaultStrict;
+  }
+
   formatModelDisplay(): string {
     if (!this.value) {
       return '';
@@ -77,7 +83,9 @@ export default class SelectInput extends Vue {
   }
 
   formatItemDisplay(item: any): string {
-    return (item[this.display || "label"] || '').toString();
+    if (typeof item === 'string') return item;
+
+    return (item[this.display || "label"] || '?').toString();
   }
 
   getItemKey(item: any) {
@@ -116,9 +124,14 @@ export default class SelectInput extends Vue {
   }
 
   onInput(ev: Event) {
-    this.updateModel(undefined);
-    if (!this.selectView) this.show();
+    if (this.getStrict()) {
+      this.updateModel(undefined);
+    }
+    else {
+      this.updateModel((ev.target as HTMLInputElement).value);
+    }
 
+    if (!this.selectView) this.show();
     this.updateFilterToken();
   }
 

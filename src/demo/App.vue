@@ -7,7 +7,7 @@
       <div>
         Model: {{date}}
       </div>
-      <datepicker-input v-model="date" model-format="yyyy-MM-dd"  @keydown.native.enter="onEnter"/>
+      <datepicker-input v-model="date" model-format="yyyy-MM-dd" @keydown.native.enter="onEnter" />
     </b-panel>
 
     <b-panel>
@@ -20,12 +20,12 @@
       </div>
 
       <div class="mb-20">
-        Default selected template:<br/>
-        <multiselect v-model="selectedItems" :items="items" filterable container="local" @keydown.enter="onEnter"/>
+        Default selected template:<br />
+        <multiselect v-model="selectedItems" :items="items" filterable container="local" @keydown.enter="onEnter" />
       </div>
 
       <div>
-        Custom selected template:<br/>
+        Custom selected template:<br />
         <multiselect v-model="selectedItems" :items="items" @keydown.enter="onEnter">
           <template slot="selected-items" slot-scope="{ selected }">
             <ul>
@@ -45,9 +45,21 @@
         Select
       </template>
       <div>
-        Model: {{selectedItem}}
+        <div>
+          Model: {{selectedItem}}
+        </div>
+        <select-input :items="items" v-model="selectedItem" />
+        <button @click="setSelectInputOutOfListValue">Set out of list value</button>
+        <button @click="setSelectInputIncompatibleObjectValue">Set incompatible object value</button>
       </div>
-      <select-input :items="items" v-model="selectedItem" />
+
+      <div>
+        <div>
+          Non strict
+        </div>
+        <select-input :items="items" v-model="selectedItem" :strict="false" />
+      </div>
+
     </b-panel>
   </div>
 </template>
@@ -118,7 +130,21 @@ export default class App extends Vue {
   }
 
   onEnter() {
-    console.log('ON ENTER');
+    console.log("ON ENTER");
+  }
+
+  setSelectInputOutOfListValue() {
+    this.selectedItem = {
+      id: 99,
+      label: 'Test',
+      lastName: 'Test 2'
+    };
+  }
+
+  setSelectInputIncompatibleObjectValue() {
+    this.selectedItem = <any>{
+      age: 29
+    };
   }
 }
 </script>
