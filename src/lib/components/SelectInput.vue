@@ -18,6 +18,7 @@ export default class SelectInput extends Vue {
   @Prop() value: any | undefined;
   @Prop() items: any[];
   @Prop() itemKey: string;
+  @Prop(Boolean) itemKeyAsModel: boolean;
   @Prop() display: string;
   @Prop() placement?: Placement;
   @Prop() strict?: boolean;
@@ -78,7 +79,13 @@ export default class SelectInput extends Vue {
       return '';
     }
     else {
-      return this.formatItemDisplay(this.value);
+      if (this.itemKeyAsModel) {
+        const item = this.items.filter(x => this.getItemKey(x) == this.value)[0];
+        return this.formatItemDisplay(item || this.value);
+      }
+      else {
+        return this.formatItemDisplay(this.value);
+      }
     }
   }
 
@@ -140,8 +147,14 @@ export default class SelectInput extends Vue {
   }
 
   updateModel(newValue: any | undefined) {
-    this.$emit("input", newValue);
-    this.$emit("change", newValue);
+    let modelValue = newValue;
+
+    if (this.itemKeyAsModel && newValue) {
+      modelValue = this.getItemKey(newValue);
+    }
+
+    this.$emit("input", modelValue);
+    this.$emit("change", modelValue);
     if (!this.isInputFocused || newValue) {
       this.getInputElement().value = this.formatItemDisplay(newValue);
     }

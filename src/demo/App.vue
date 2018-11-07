@@ -60,6 +60,14 @@
         <select-input :items="items" v-model="selectedItem" :strict="false" />
       </div>
 
+      <div>
+        <div>
+          Item key as model<br/>
+          Model: {{selectedItemByKey}}
+        </div>
+        <select-input :items="items" v-model="selectedItemByKey" itemKeyAsModel/>
+      </div>
+
     </b-panel>
   </div>
 </template>
@@ -116,6 +124,7 @@ export default class App extends Vue {
   ];
   selectedItem = this.items[0];
   selectedItems = [this.items[0]];
+  selectedItemByKey = this.items[0].id;
 
   toggle() {
     this.toggled = !this.toggled;
