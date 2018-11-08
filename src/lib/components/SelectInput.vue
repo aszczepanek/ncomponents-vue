@@ -30,8 +30,6 @@ export default class SelectInput extends Vue {
   filterToken = '';
 
   created() {
-    console.log('nonstrict:');
-    console.log(this.nonStrict);
     this.onSelectCallback = (value: any) => this.onSelect(value);
     this.documentClickCallback = () => this.onDocumentClick();
     document.addEventListener("click", this.documentClickCallback);
