@@ -148,6 +148,12 @@ export default class App extends Vue {
   selectedItemByKey = this.items[0].id;
   selectedString = 'test';
 
+  created() {
+    for (let i = 0; i < 50; i++) {
+      this.strings.push(`number ${i}`);
+    }
+  }
+
   toggle() {
     this.toggled = !this.toggled;
   }

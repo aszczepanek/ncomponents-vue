@@ -18,14 +18,18 @@
 import Vue from "vue";
 import Component from "vue-class-component";
 import { Prop, Watch } from "vue-property-decorator";
-import { keyCodes } from '@/lib/utils/keyCodeMap';
+import { keyCodes } from "@/lib/utils/keyCodeMap";
 
 @Component
 export default class SelectView extends Vue {
-  @Prop() items: any[] | undefined;
-  @Prop() itemKey: string;
-  @Prop() display: string;
-  @Prop() message: string | undefined;
+  @Prop()
+  items: any[] | undefined;
+  @Prop()
+  itemKey: string;
+  @Prop()
+  display: string;
+  @Prop()
+  message: string | undefined;
   @Prop({
     default: "Brak wyników"
   })
@@ -40,20 +44,20 @@ export default class SelectView extends Vue {
   }
 
   getItemKey(item: any) {
-    if (typeof item === 'string') return item;
+    if (typeof item === "string") return item;
 
     return item[this.itemKey || "id"];
   }
 
   formatItemDisplay(item: any) {
-    if (typeof item === 'string') return item;
-    
+    if (typeof item === "string") return item;
+
     return item[this.display || "label"];
   }
 
   selectFocused() {
     if (!this.items) return;
-    
+
     const focusedItem = this.items[this.focusedIndex];
     if (focusedItem) {
       this.select(focusedItem);
@@ -64,6 +68,7 @@ export default class SelectView extends Vue {
     if (!this.items) return;
 
     this.focusedIndex = (this.focusedIndex + 1) % this.items.length;
+    this.scrollToFocused();
   }
 
   focusPrev() {
@@ -71,15 +76,26 @@ export default class SelectView extends Vue {
 
     this.focusedIndex--;
     if (this.focusedIndex < 0) this.focusedIndex = this.items.length - 1;
+    this.scrollToFocused();
   }
 
-  @Watch('items')
+  @Watch("items")
   resetFocusIndex() {
     this.focusedIndex = 0;
+    this.scrollToFocused();
+  }
+
+  scrollToFocused() {
+    Vue.nextTick(() => {
+      let focusedEl = this.$el.querySelector(".focused");
+      if (focusedEl) {
+        focusedEl.scrollIntoView(false);
+      }
+    });
   }
 
   onKeydown(event: KeyboardEvent) {
-    switch(event.keyCode) {
+    switch (event.keyCode) {
       case keyCodes.downarrow:
         event.preventDefault();
         event.stopPropagation();
