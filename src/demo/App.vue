@@ -64,7 +64,7 @@
         <div>
           Non strict
         </div>
-        <select-input :items="items" v-model="selectedItem" :strict="false" />
+        <select-input :items="items" v-model="selectedItem" nonStrict />
       </div>
 
       <div>

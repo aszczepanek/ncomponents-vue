@@ -13,7 +13,6 @@ import { keyCodes } from '@/lib/utils/keyCodeMap';
 @Component
 export default class SelectInput extends Vue {
   static defaultPlacement: Placement = "bottom-start";
-  static defaultStrict = true;
 
   @Prop() value: any | undefined;
   @Prop() items: any[];
@@ -21,7 +20,7 @@ export default class SelectInput extends Vue {
   @Prop(Boolean) itemKeyAsModel: boolean;
   @Prop() display: string;
   @Prop() placement?: Placement;
-  @Prop() strict?: boolean;
+  @Prop(Boolean) nonStrict: boolean;
 
   popper?: Popper;
   selectView?: SelectView;
@@ -31,6 +30,8 @@ export default class SelectInput extends Vue {
   filterToken = '';
 
   created() {
+    console.log('nonstrict:');
+    console.log(this.nonStrict);
     this.onSelectCallback = (value: any) => this.onSelect(value);
     this.documentClickCallback = () => this.onDocumentClick();
     document.addEventListener("click", this.documentClickCallback);
@@ -56,7 +57,7 @@ export default class SelectInput extends Vue {
   get filteredItems() {
     let result = this.items || [];
 
-    if (!this.value && this.filterToken) {
+    if ((!this.value || this.nonStrict)  && this.filterToken) {
       result = result.filter(x => {
         const display = this.formatItemDisplay(x).toLowerCase();
         return display.indexOf(this.filterToken) >= 0;
@@ -68,10 +69,6 @@ export default class SelectInput extends Vue {
 
   getInputElement(): HTMLInputElement {
     return this.$refs.input as HTMLInputElement;
-  }
-
-  getStrict(): boolean {
-    return this.strict !== undefined ? Boolean(this.strict) : SelectInput.defaultStrict;
   }
 
   formatModelDisplay(): string {
@@ -134,7 +131,7 @@ export default class SelectInput extends Vue {
   }
 
   onInput(ev: Event) {
-    if (this.getStrict()) {
+    if (!this.nonStrict) {
       this.updateModel(undefined);
     }
     else {
