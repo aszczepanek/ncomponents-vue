@@ -103,6 +103,7 @@ export default class SelectInput extends Vue {
 
   onFocus() {
     this.isInputFocused = true;
+    this.getInputElement().select();
     this.show();
   }
 
