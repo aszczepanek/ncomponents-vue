@@ -40,10 +40,14 @@ export default class SelectView extends Vue {
   }
 
   getItemKey(item: any) {
+    if (typeof item === 'string') return item;
+
     return item[this.itemKey || "id"];
   }
 
   formatItemDisplay(item: any) {
+    if (typeof item === 'string') return item;
+    
     return item[this.display || "label"];
   }
 

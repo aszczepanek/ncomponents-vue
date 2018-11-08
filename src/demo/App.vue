@@ -55,6 +55,13 @@
 
       <div>
         <div>
+          Custom display
+        </div>
+        <select-input :items="items" v-model="selectedItem" display="lastName"/>
+      </div>
+
+      <div>
+        <div>
           Non strict
         </div>
         <select-input :items="items" v-model="selectedItem" :strict="false" />
@@ -68,6 +75,14 @@
         <select-input :items="items" v-model="selectedItemByKey" itemKeyAsModel/>
       </div>
 
+      <div>
+        <div>
+          Plain strings array<br/>
+          Model: {{selectedString}}
+        </div>
+        <select-input :items="strings" v-model="selectedString"/>
+      </div>
+      
     </b-panel>
   </div>
 </template>
@@ -122,9 +137,16 @@ export default class App extends Vue {
       lastName: "Leży"
     }
   ];
+  strings = [
+    'test',
+    'dwa',
+    'trzy',
+    'cztery'
+  ];
   selectedItem = this.items[0];
   selectedItems = [this.items[0]];
   selectedItemByKey = this.items[0].id;
+  selectedString = 'test';
 
   toggle() {
     this.toggled = !this.toggled;
