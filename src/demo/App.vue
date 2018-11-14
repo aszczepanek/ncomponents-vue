@@ -62,6 +62,13 @@
 
       <div>
         <div>
+          Custom display fn
+        </div>
+        <select-input :items="items" v-model="selectedItem" :display="customSelectItemFormat"/>
+      </div>
+
+      <div>
+        <div>
           Non strict
         </div>
         <select-input :items="items" v-model="selectedItem" nonStrict />
@@ -164,6 +171,10 @@ export default class App extends Vue {
 
   onItemSelected(item: any) {
     this.selectedItem = item;
+  }
+
+  customSelectItemFormat(item: any) {
+    return `${item.id}: ${item.label.toUpperCase()}`;
   }
 
   onEnter() {

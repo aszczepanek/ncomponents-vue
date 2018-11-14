@@ -6,6 +6,7 @@
 import Vue from "vue";
 import Component from "vue-class-component";
 import SelectView from "./SelectView.vue";
+import { selectUtils } from "../utils/selectUtils";
 import Popper, { Placement } from "popper.js";
 import { Prop, Watch } from "vue-property-decorator";
 import { keyCodes } from '@/lib/utils/keyCodeMap';
@@ -18,7 +19,7 @@ export default class SelectInput extends Vue {
   @Prop() items: any[];
   @Prop() itemKey: string;
   @Prop(Boolean) itemKeyAsModel: boolean;
-  @Prop() display: string;
+  @Prop() display?: string | Function;
   @Prop() placement?: Placement;
   @Prop(Boolean) nonStrict: boolean;
 
@@ -85,9 +86,7 @@ export default class SelectInput extends Vue {
   }
 
   formatItemDisplay(item: any): string {
-    if (typeof item === 'string') return item;
-
-    return (item[this.display || "label"] || '?').toString();
+    return selectUtils.formatItemDisplay(item, this.display);
   }
 
   getItemKey(item: any) {

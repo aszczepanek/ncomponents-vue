@@ -19,6 +19,7 @@ import Vue from "vue";
 import Component from "vue-class-component";
 import { Prop, Watch } from "vue-property-decorator";
 import { keyCodes } from "@/lib/utils/keyCodeMap";
+import { selectUtils } from '@/lib/utils/selectUtils';
 
 @Component
 export default class SelectView extends Vue {
@@ -27,7 +28,7 @@ export default class SelectView extends Vue {
   @Prop()
   itemKey: string;
   @Prop()
-  display: string;
+  display?: string | Function;
   @Prop()
   message: string | undefined;
   @Prop({
@@ -50,9 +51,7 @@ export default class SelectView extends Vue {
   }
 
   formatItemDisplay(item: any) {
-    if (typeof item === "string") return item;
-
-    return item[this.display || "label"];
+    return selectUtils.formatItemDisplay(item, this.display);
   }
 
   selectFocused() {
