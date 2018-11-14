@@ -10,7 +10,13 @@ function formatItemDisplay(item: any, display?: any): string {
       return (item[display] || '?').toString();
     }
     else if (typeof display === 'function') {
-      return (display(item) || '?').toString();
+      try {
+        return (display(item) || '?').toString();
+      }
+      catch (e) {
+        console.error(e);
+        return 'Display function error';
+      }
     }
     else {
       return 'Invalid display parameter';

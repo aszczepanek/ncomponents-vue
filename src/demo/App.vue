@@ -40,57 +40,9 @@
       </div>
     </b-panel>
 
-    <b-panel>
-      <template slot="header">
-        Select
-      </template>
-      <div>
-        <div>
-          Model: {{selectedItem}}
-        </div>
-        <select-input :items="items" v-model="selectedItem" />
-        <button @click="setSelectInputOutOfListValue">Set out of list value</button>
-        <button @click="setSelectInputIncompatibleObjectValue">Set incompatible object value</button>
-      </div>
+    <SelectDemo />
 
-      <div>
-        <div>
-          Custom display
-        </div>
-        <select-input :items="items" v-model="selectedItem" display="lastName"/>
-      </div>
-
-      <div>
-        <div>
-          Custom display fn
-        </div>
-        <select-input :items="items" v-model="selectedItem" :display="customSelectItemFormat"/>
-      </div>
-
-      <div>
-        <div>
-          Non strict
-        </div>
-        <select-input :items="items" v-model="selectedItem" nonStrict />
-      </div>
-
-      <div>
-        <div>
-          Item key as model<br/>
-          Model: {{selectedItemByKey}}
-        </div>
-        <select-input :items="items" v-model="selectedItemByKey" itemKeyAsModel/>
-      </div>
-
-      <div>
-        <div>
-          Plain strings array<br/>
-          Model: {{selectedString}}
-        </div>
-        <select-input :items="strings" v-model="selectedString"/>
-      </div>
-      
-    </b-panel>
+    
   </div>
 </template>
 
@@ -98,7 +50,7 @@
 import "./lib.styles.less";
 import { Component, Vue } from "vue-property-decorator";
 import TestCustomInput from "./TestCustomInput.vue";
-import BPanel from "./BPanel.vue";
+import SelectDemo from "./SelectDemo.vue";
 import {
   DatepickerInput,
   DatepickerView,
@@ -106,60 +58,20 @@ import {
   Multiselect,
   SelectInput
 } from "@/lib";
+import { demoData } from '@/demo/demoData';
 
 @Component({
   components: {
     TestCustomInput,
-    DatepickerView,
-    DatepickerInput,
-    SelectView,
-    Multiselect,
-    SelectInput,
-    BPanel
+    SelectDemo
   }
 })
 export default class App extends Vue {
   toggled = true;
   name = "Olek";
   date = "2018-05-09";
-  items = [
-    {
-      id: 1,
-      label: "Jan",
-      lastName: "Kowal"
-    },
-    {
-      id: 2,
-      label: "Grześ",
-      lastName: "Hardy"
-    },
-    {
-      id: 3,
-      label: "Krzyś",
-      lastName: "Pyś"
-    },
-    {
-      id: 4,
-      label: "Jerzy",
-      lastName: "Leży"
-    }
-  ];
-  strings = [
-    'test',
-    'dwa',
-    'trzy',
-    'cztery'
-  ];
-  selectedItem = this.items[0];
+  items = demoData.people;
   selectedItems = [this.items[0]];
-  selectedItemByKey = this.items[0].id;
-  selectedString = 'test';
-
-  created() {
-    for (let i = 0; i < 50; i++) {
-      this.strings.push(`number ${i}`);
-    }
-  }
 
   toggle() {
     this.toggled = !this.toggled;
@@ -169,30 +81,8 @@ export default class App extends Vue {
     this.selectedItems = [];
   }
 
-  onItemSelected(item: any) {
-    this.selectedItem = item;
-  }
-
-  customSelectItemFormat(item: any) {
-    return `${item.id}: ${item.label.toUpperCase()}`;
-  }
-
   onEnter() {
     console.log("ON ENTER");
-  }
-
-  setSelectInputOutOfListValue() {
-    this.selectedItem = {
-      id: 99,
-      label: 'Test',
-      lastName: 'Test 2'
-    };
-  }
-
-  setSelectInputIncompatibleObjectValue() {
-    this.selectedItem = <any>{
-      age: 29
-    };
   }
 }
 </script>
