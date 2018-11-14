@@ -100,16 +100,23 @@ export default class SelectView extends Vue {
         event.stopPropagation();
         this.focusNext();
         break;
+
       case keyCodes.uparrow:
         event.preventDefault();
         event.stopPropagation();
         this.focusPrev();
         break;
+
       case keyCodes.enter:
         event.preventDefault();
         event.stopPropagation();
         this.selectFocused();
         break;
+
+      case keyCodes.tab:
+        this.selectFocused();
+        break;
+        
       default:
         break;
     }

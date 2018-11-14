@@ -120,6 +120,7 @@ export default class SelectInput extends Vue {
         if (!this.selectView) this.show();
         break;
       case keyCodes.enter:
+      case keyCodes.tab:
         this.selectView && this.selectView.onKeydown(ev);
         break;
       default:
