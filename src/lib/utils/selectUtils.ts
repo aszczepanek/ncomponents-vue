@@ -3,8 +3,10 @@ export const selectUtils = {
 }
 
 function formatItemDisplay(item: any, display?: any): string {
-  if (typeof item === 'string') return item;
-  if (typeof item === 'number') return item.toString();
+  if (typeof display !== 'function') {
+    if (typeof item === 'string') return item;
+    if (typeof item === 'number') return item.toString();
+  }
 
   if (display) {
     if (typeof display === 'string') {
