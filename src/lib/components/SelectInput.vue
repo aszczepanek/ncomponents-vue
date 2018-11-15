@@ -56,7 +56,7 @@ export default class SelectInput extends Vue {
   get filteredItems() {
     let result = this.items || [];
 
-    if ((!this.value || this.nonStrict)  && this.filterToken) {
+    if ((this.value === undefined || this.value === null || this.nonStrict)  && this.filterToken) {
       result = result.filter(x => {
         const display = this.formatItemDisplay(x).toLowerCase();
         return display.indexOf(this.filterToken) >= 0;
@@ -71,7 +71,7 @@ export default class SelectInput extends Vue {
   }
 
   formatModelDisplay(): string {
-    if (!this.value) {
+    if (this.value === undefined || this.value == null) {
       return '';
     }
     else {
@@ -147,13 +147,13 @@ export default class SelectInput extends Vue {
   updateModel(newValue: any | undefined) {
     let modelValue = newValue;
 
-    if (this.itemKeyAsModel && newValue) {
+    if (this.itemKeyAsModel && newValue !== undefined) {
       modelValue = this.getItemKey(newValue);
     }
 
     this.$emit("input", modelValue);
     this.$emit("change", modelValue);
-    if (!this.isInputFocused || newValue) {
+    if (!this.isInputFocused || newValue !== undefined) {
       this.getInputElement().value = this.formatItemDisplay(newValue);
     }
   }

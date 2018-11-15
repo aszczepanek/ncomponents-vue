@@ -33,6 +33,13 @@
       </div>
       <SelectInput :items="strings" v-model="selectedString"/>
     </div>
+    <div>
+      <div>Plain numbers array
+        <br>
+        Model: {{selectedNumber}}
+      </div>
+      <SelectInput :items="numbers" v-model="selectedNumber"/>
+    </div>
   </BPanel>
 </template>
 
@@ -45,10 +52,12 @@ import { demoData } from "./demoData";
 export default class SelectDemo extends Vue {
   items = demoData.people;
   strings = demoData.strings;
+  numbers = [0,1,2,3,4];
 
   selectedItem = this.items[0];
   selectedItemByKey = this.items[0].id;
   selectedString = "test";
+  selectedNumber = 3;
 
   created() {
     for (let i = 0; i < 50; i++) {
