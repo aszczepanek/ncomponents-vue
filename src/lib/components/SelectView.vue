@@ -36,7 +36,7 @@ export default class SelectView extends Vue {
   })
   noResultsMessage: string;
 
-  focusedIndex = 0;
+  focusedIndex = -1;
 
   created() {}
 
