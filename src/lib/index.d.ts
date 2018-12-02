@@ -32,3 +32,10 @@ declare class Multiselect extends Vue {
   hide(): void;
   toggle(): void;
 }
+
+declare class Dropdown extends Vue {
+  static defaultPlacement: Placement;
+
+  show(): void;
+  hide(): void;
+}

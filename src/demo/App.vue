@@ -42,7 +42,7 @@
 
     <SelectDemo />
 
-    
+    <DropdownDemo />
   </div>
 </template>
 
@@ -51,6 +51,7 @@ import "./lib.styles.less";
 import { Component, Vue } from "vue-property-decorator";
 import TestCustomInput from "./TestCustomInput.vue";
 import SelectDemo from "./SelectDemo.vue";
+import DropdownDemo from "./DropdownDemo.vue";
 import {
   DatepickerInput,
   DatepickerView,
@@ -63,7 +64,8 @@ import { demoData } from '@/demo/demoData';
 @Component({
   components: {
     TestCustomInput,
-    SelectDemo
+    SelectDemo,
+    DropdownDemo
   }
 })
 export default class App extends Vue {
@@ -94,6 +96,7 @@ export default class App extends Vue {
   -moz-osx-font-smoothing: grayscale;
   color: #2c3e50;
   margin-top: 60px;
+  margin-bottom: 200px;
 }
 
 .datepicker-view-container {

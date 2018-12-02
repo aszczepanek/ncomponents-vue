@@ -6,7 +6,8 @@ import BPanel from '@/demo/BPanel.vue';
 import {
   DatepickerInput,
   Multiselect,
-  SelectInput
+  SelectInput,
+  Dropdown
 } from "@/lib";
 
 Popper.Defaults.modifiers!.preventOverflow!.boundariesElement = 'window';
@@ -17,6 +18,7 @@ Vue.component('BPanel', BPanel);
 Vue.component('DatepickerInput', DatepickerInput);
 Vue.component('SelectInput', SelectInput);
 Vue.component('Multiselect', Multiselect);
+Vue.component('Dropdown', Dropdown);
 
 new Vue({
   render: h => h(App)
