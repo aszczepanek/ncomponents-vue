@@ -26,12 +26,7 @@ export default class Dropdown extends Vue {
         items: args.items
       }
     });
-    if (args.onSelect) {
-      dropdown.$on("select", args.onSelect);
-    }
-    if (args.contextMenu) {
-      mouseFollower.startFollowing();
-    }
+
     dropdown.$mount();
     document.body.appendChild(dropdown.$el);
     const refObj = args.contextMenu
@@ -49,6 +44,11 @@ export default class Dropdown extends Vue {
       dropdown.$el.remove();
       dropdown.$destroy();
     };
+
+    dropdown.$on("select", (item: any) => {
+      if (args.onSelect) args.onSelect(item);
+      destroy();
+    });
 
     Vue.nextTick(() => {
       document.addEventListener("mousedown", destroy);
