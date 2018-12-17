@@ -1,3 +1,7 @@
+import { mouseFollower } from './utils/mouseFollower';
+
+mouseFollower.startFollowing();
+
 export { default as DatepickerInput } from './components/DatepickerInput.vue';
 export { default as DatepickerView } from './components/DatepickerView.vue';
 export { default as SelectInput} from './components/SelectInput.vue';
