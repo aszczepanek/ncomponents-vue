@@ -42,7 +42,7 @@ export default class Dropdown extends Vue {
     });
 
     const destroy = () => {
-      document.removeEventListener("click", destroy);
+      document.removeEventListener("mousedown", destroy);
       document.removeEventListener("contextmenu", destroy);
 
       popper.destroy();
@@ -51,7 +51,7 @@ export default class Dropdown extends Vue {
     };
 
     Vue.nextTick(() => {
-      document.addEventListener("click", destroy);
+      document.addEventListener("mousedown", destroy);
       document.addEventListener("contextmenu", destroy);
     });
 
@@ -77,7 +77,7 @@ export default class Dropdown extends Vue {
     this.onSelectCallback = (value: any) => this.onSelect(value);
     this.documentClickCallback = () => this.onDocumentClick();
     this.onTriggerCallback = ev => this.onTrigger(ev);
-    document.addEventListener("click", this.documentClickCallback);
+    document.addEventListener("mousedown", this.documentClickCallback);
     document.addEventListener("contextmenu", this.documentClickCallback);
 
     if (this.contextMenu) {
@@ -94,7 +94,7 @@ export default class Dropdown extends Vue {
       this.getTriggerEvent(),
       this.onTriggerCallback
     );
-    document.removeEventListener("click", this.documentClickCallback);
+    document.removeEventListener("mousedown", this.documentClickCallback);
     document.removeEventListener("contextmenu", this.documentClickCallback);
     this.hide();
   }
