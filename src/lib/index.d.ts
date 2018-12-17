@@ -33,8 +33,18 @@ declare class Multiselect extends Vue {
   toggle(): void;
 }
 
+interface AdhocDropdownArgs {
+  referenceElement: HTMLElement;
+  items: any[];
+  parent?: Vue;
+  onSelect?: (item: any) => any;
+  contextMenu?: boolean;
+  placement?: Placement;
+}
+
 declare class Dropdown extends Vue {
   static defaultPlacement: Placement;
+  static adhoc(args: AdhocDropdownArgs);
 
   show(): void;
   hide(): void;
