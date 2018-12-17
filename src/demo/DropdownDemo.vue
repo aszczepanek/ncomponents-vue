@@ -42,10 +42,14 @@ export default class DropdownDemo extends Vue {
   }
 
   adhocClick(ev: MouseEvent) {
+    ev.preventDefault();
     Dropdown.adhoc({
       referenceElement: ev.target as HTMLElement,
       items: demoData.people,
-      contextMenu: true
+      contextMenu: true,
+      onSelect: (item: any) => {
+        this.selectedItem = item;
+      }
     });
   }
 }
