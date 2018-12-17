@@ -6,9 +6,62 @@ import Popper, { Placement } from "popper.js";
 import { Prop } from "vue-property-decorator";
 import { mouseFollower } from "../utils/mouseFollower";
 
+interface AdhocDropdownArgs {
+  referenceElement: HTMLElement;
+  items: any[];
+  parent?: Vue;
+  onSelect?: (item: any) => any;
+  contextMenu?: boolean;
+  placement?: Placement;
+}
+
 @Component
 export default class Dropdown extends Vue {
   static defaultPlacement: Placement = "bottom-start";
+
+  static adhoc(args: AdhocDropdownArgs) {
+    const dropdown = new DropdownView({
+      parent: args.parent,
+      propsData: {
+        items: args.items
+      }
+    });
+    if (args.onSelect) {
+      dropdown.$on("select", args.onSelect);
+    }
+    dropdown.$mount();
+    document.body.appendChild(dropdown.$el);
+    const refObj = args.contextMenu
+      ? getMouseReferenceObject()
+      : args.referenceElement;
+    const popper = new Popper(refObj, dropdown.$el, {
+      placement: args.placement || Dropdown.defaultPlacement
+    });
+
+    const destroy = () => {
+      document.removeEventListener("click", destroy);
+      if (args.contextMenu) {
+        document.removeEventListener("contextmenu", destroy);
+      }
+      popper.destroy();
+      dropdown.$el.remove();
+      dropdown.$destroy();
+    };
+
+    Vue.nextTick(() => {
+      document.addEventListener("click", destroy);
+
+      if (args.contextMenu) {
+        document.addEventListener("contextmenu", destroy);
+      }
+    });
+
+    return {
+      dropdown,
+      popper,
+      destroy
+    };
+  }
 
   @Prop() placement?: Placement;
   @Prop() items: any[];
@@ -37,13 +90,16 @@ export default class Dropdown extends Vue {
   }
 
   destroyed() {
-    this.$el.removeEventListener(this.getTriggerEvent(), this.onTriggerCallback);
+    this.$el.removeEventListener(
+      this.getTriggerEvent(),
+      this.onTriggerCallback
+    );
     document.removeEventListener("click", this.documentClickCallback);
     this.hide();
   }
 
   private getTriggerEvent() {
-    return this.contextMenu ? 'contextmenu' : 'click';
+    return this.contextMenu ? "contextmenu" : "click";
   }
 
   render(h: CreateElement) {
@@ -66,27 +122,14 @@ export default class Dropdown extends Vue {
     if (this.contextMenu) {
       this.hide();
       this.show();
-    }
-    else {
+    } else {
       this.toggle();
     }
   }
 
   getPopperReferenceObj(): Popper.ReferenceObject {
     if (this.contextMenu) {
-      const mouse = mouseFollower.getLastPosition();
-      return {
-        getBoundingClientRect: () => ({
-          width: 0,
-          height: 0,
-          left: mouse.clientX,
-          right: mouse.clientX,
-          top: mouse.clientY,
-          bottom: mouse.clientY
-        }),
-        clientHeight: 0,
-        clientWidth: 0
-      };
+      return getMouseReferenceObject();
     } else {
       return this.$el;
     }
@@ -128,5 +171,21 @@ export default class Dropdown extends Vue {
       this.show();
     }
   }
+}
+
+function getMouseReferenceObject(): Popper.ReferenceObject {
+  const mouse = mouseFollower.getLastPosition();
+  return {
+    getBoundingClientRect: () => ({
+      width: 0,
+      height: 0,
+      left: mouse.clientX,
+      right: mouse.clientX,
+      top: mouse.clientY,
+      bottom: mouse.clientY
+    }),
+    clientHeight: 0,
+    clientWidth: 0
+  };
 }
 </script>

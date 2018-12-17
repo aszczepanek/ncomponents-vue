@@ -15,6 +15,12 @@
           </div>
         </Dropdown>
       </div>
+      <div>
+        Adhoc dropdown :
+        <div style="height: 50px; width: 300px; border: 1px solid #000" @contextmenu="adhocClick">
+            contextmenu mode
+        </div>
+      </div>
     </div>
   </BPanel>
 </template>
@@ -23,6 +29,7 @@
 import Vue from "vue";
 import Component from "vue-class-component";
 import { demoData, DemoItem } from "./demoData";
+import { Dropdown } from '@/lib';
 
 @Component
 export default class DropdownDemo extends Vue {
@@ -32,6 +39,14 @@ export default class DropdownDemo extends Vue {
 
   onSelect(item: DemoItem) {
     this.selectedItem = item;
+  }
+
+  adhocClick(ev: MouseEvent) {
+    Dropdown.adhoc({
+      referenceElement: ev.target as HTMLElement,
+      items: demoData.people,
+      contextMenu: true
+    });
   }
 }
 </script>
