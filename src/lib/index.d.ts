@@ -1,5 +1,5 @@
 import Vue from 'vue';
-import { Placement } from "popper.js";
+import Popper, { Placement } from "popper.js";
 
 declare class DatepickerInput extends Vue {
   static defaultModelFormat: string;
@@ -42,10 +42,19 @@ interface AdhocDropdownArgs {
   placement?: Placement;
 }
 
+interface AdhocDropdownReturn {
+  dropdown: DropdownView;
+  popper: Popper;
+  destroy(): void;
+}
+
 declare class Dropdown extends Vue {
   static defaultPlacement: Placement;
-  static adhoc(args: AdhocDropdownArgs);
+  static adhoc(args: AdhocDropdownArgs): AdhocDropdownReturn;
 
   show(): void;
   hide(): void;
+}
+
+declare class DropdownView extends Vue {
 }
